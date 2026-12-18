@@ -1,0 +1,16 @@
+=== Skenario NAIF (tanpa Read-Your-Writes) ===
+[Jakarta] WRITE saldo user1 = 50000 (versi 1)
+[Replikasi] versi 1 dijadwalkan ke Bandung dalam 2.0 detik
+Baca saldo dari Bandung (naif): Rp0
+-> Bandung masih menampilkan saldo lama karena replikasi belum tiba.
+[Bandung] WRITE saldo user1 = 50000 (versi 1)
+Saldo Bandung setelah replikasi: Rp50,000
+
+=== Skenario dengan Read-Your-Writes ===
+[Jakarta] WRITE saldo user1 = 70000 (versi 2)
+[Replikasi] versi 2 dijadwalkan ke Bandung dalam 2.0 detik
+[RYW] Bandung masih versi 1; dialihkan ke Jakarta (versi 2)
+Saldo yang dilihat pelanggan setelah top-up: Rp70,000
+Versi minimum klien: 2
+Hasil: klien melihat saldo terbarunya walau Bandung belum menerima replikasi.
+[Bandung] WRITE saldo user1 = 70000 (versi 2)
