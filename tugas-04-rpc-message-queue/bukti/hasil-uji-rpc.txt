@@ -1,0 +1,12 @@
+Pemeriksaan jalur RPC (Python 3.12.7)
+Perintah client: python rpc/client.py
+Hasil:
+Memanggil cek_saldo('user1') ... menunggu respons sinkron
+Saldo user1: Rp50,000
+Memanggil proses_pembayaran('user1', 20000) ...
+Hasil pembayaran: {'status': 'sukses', 'pesan': 'Pembayaran berhasil', 'saldo_akhir': 30000}
+Saldo setelah pembayaran: Rp30,000
+Exit code client: 0
+
+Catatan: server dan client dijalankan lokal untuk pemeriksaan ini.
+Pemeriksaan RabbitMQ belum dijalankan karena Docker tidak tersedia di lingkungan.
